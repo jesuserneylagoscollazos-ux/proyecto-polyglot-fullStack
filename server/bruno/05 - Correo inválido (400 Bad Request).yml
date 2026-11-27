@@ -1,0 +1,31 @@
+info:
+  name: 05 - Correo inválido (400 Bad Request)
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{localPolyglot}}/api/dev/users"
+  body:
+    type: json
+    data: '{ "email": 12345 }'
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Correo Inválido (400 Bad Request)", function () {
+            expect(res.status).to.equal(400);
+            expect(res.body.fieldErrors).to.have.property("email");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: |
+  Un número no es un correo: se rechaza antes de llegar a la base de datos.

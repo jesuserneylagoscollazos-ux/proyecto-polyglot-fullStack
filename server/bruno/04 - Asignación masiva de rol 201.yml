@@ -1,0 +1,33 @@
+info:
+  name: 04 - Asignación masiva de rol 201
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{localPolyglot}}/api/dev/users"
+  body:
+    type: json
+    data: |-
+      { "email": "intento.admin@misena.edu.co",
+        "role": "admin" }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Asignación Masiva de Rol (role ignorado)", function () {
+            expect(res.status).to.equal(201);
+            expect(res.body.data.role).to.equal("user");
+          });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: |
+  El atacante intenta crearse como admin. El controlador nunca toma el rol del body.

@@ -1,0 +1,25 @@
+info:
+  name: 10 · Verificar cuenta
+  type: http
+  seq: 10
+
+http:
+  method: PATCH
+  url: "{{localPolyglot}}/api/dev/users/b0000000-0000-0000-0000-000000000002/verify"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Verificar Cuenta (200 OK · Transacción)", function () {
+          expect(res.status).to.equal(200);
+          expect(res.body.data.is_verified).to.equal(true);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

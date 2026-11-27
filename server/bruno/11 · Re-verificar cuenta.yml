@@ -1,0 +1,25 @@
+info:
+  name: 11 · Re-verificar cuenta
+  type: http
+  seq: 11
+
+http:
+  method: PATCH
+  url: "{{localPolyglot}}/api/dev/users/b0000000-0000-0000-0000-000000000002/verify"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Re-verificar Cuenta (409 Conflict)", function () {
+          expect(res.status).to.equal(409);
+          expect(res.body.code).to.equal("USER_ALREADY_VERIFIED");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
