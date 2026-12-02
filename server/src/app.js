@@ -13,6 +13,8 @@ const app = express();
 // 0. No anunciar la tecnología del servidor (cabecera X-Powered-By: Express)
 app.disable('x-powered-by');
 
+app.set('query parser', 'extended')
+
 // 1. Middlewares Globales de Infraestructura
 app.use(cors({
   origin: config.clientUrl,
