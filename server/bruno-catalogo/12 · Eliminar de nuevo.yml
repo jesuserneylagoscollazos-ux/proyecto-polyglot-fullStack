@@ -1,0 +1,21 @@
+info:
+  name: 12 · Eliminar de nuevo
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{localPolyglot}}/api/dev/content/{{contentId}}"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: contentId
+      value: 6b0f637b9b01e8794fe2f00f
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
